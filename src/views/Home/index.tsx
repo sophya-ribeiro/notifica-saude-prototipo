@@ -9,7 +9,7 @@ const HomeViewOlder = () => {
   return (
     <Container>
       <Header>
-        <Logo src={LogoImg} alt="Notifica Saúde" />
+        <Logo src={LogoImg} alt="Notifica Saúde" onClick={() => navigate("/")} />
       </Header>
 
       <Content>
@@ -38,7 +38,7 @@ const HomeViewOlder = () => {
               <CardTitle>Registrar incidente</CardTitle>
               <CardSubtitle>Não é necessário login. Leva menos de 3 minutos.</CardSubtitle>
             </Card>
-            <Card $variant="professional">
+            <Card $variant="professional" onClick={() => navigate("/login")}>
               <CardTitle>Acessar área profissional</CardTitle>
               <CardSubtitle>Para gerenciar notificações e relatórios</CardSubtitle>
             </Card>

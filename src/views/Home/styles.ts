@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const Container = styled.div`
   width: 100%;
   min-height: 100vh;
-  background: #f5f7fb;
+  background: #f4f4f4;
   display: flex;
   flex-direction: column;
 `;
@@ -60,10 +60,12 @@ export const Title = styled.h2`
   color: #2f4fff;
   margin-bottom: 12px;
   font-size: 20px;
+  font-family: "Poppins", sans-serif !important;
   font-weight: 800;
 
   @media (max-width: 1000px) {
     font-size: 18px;
+    font-family: "Poppins", sans-serif !important;
   }
 `;
 
@@ -71,12 +73,14 @@ export const Text = styled.p`
   color: #333;
   line-height: 1.3;
   font-size: 15px;
-  font-weight: 500;
+  font-family: "Poppins", sans-serif !important;
+  font-weight: 400;
   text-align: justify;
   margin-bottom: 16px;
 
   @media (max-width: 1000px) {
     font-size: 13px;
+    font-family: "Poppins", sans-serif !important;
   }
 `;
 
@@ -84,33 +88,39 @@ export const AccessTitle = styled.p`
   color: #222;
   line-height: 1.6;
   font-size: 16px;
+  font-family: "Poppins", sans-serif !important;
   font-weight: 700;
 
   @media (max-width: 1000px) {
     line-height: 1.6;
     font-size: 14px;
+    font-family: "Poppins", sans-serif !important;
   }
 `;
 
 export const Subtitle = styled.p`
   color: #222;
   font-size: 15px;
-  font-weight: 500;
+  font-family: "Poppins", sans-serif !important;
+  font-weight: 400;
 
   @media (max-width: 1000px) {
     font-size: 13px;
+    font-family: "Poppins", sans-serif !important;
   }
 `;
 
 export const CardTitle = styled.p`
   line-height: 1.6;
   font-size: 16px;
+  font-family: "Poppins", sans-serif !important;
   font-weight: 700;
 `;
 
 export const CardSubtitle = styled.p`
   font-size: 13px;
-  font-weight: 500;
+  font-family: "Poppins", sans-serif !important;
+  font-weight: 400;
 `;
 
 export const AccessSection = styled.div`

@@ -20,7 +20,7 @@ const SuccessView = () => {
   return (
     <Container>
       <Header>
-        <Logo src={LogoImg} alt="Notifica Saúde" />
+        <Logo src={LogoImg} alt="Notifica Saúde" onClick={() => navigate("/")} />
       </Header>
       <Content>
         <Card>

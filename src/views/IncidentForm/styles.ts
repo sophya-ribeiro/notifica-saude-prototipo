@@ -47,6 +47,12 @@ export const CardFooter = styled.div`
   margin-top: 24px;
 `;
 
+export const CardFixo = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+`;
+
 export const Button = styled.button<{ $secondary?: boolean, $last?: boolean}>`
   padding: 10px 18px;
   border-radius: 6px;

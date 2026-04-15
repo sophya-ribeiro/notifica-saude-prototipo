@@ -41,7 +41,6 @@ const IncidentFormView = () => {
         <HeaderTitle>Cidadão</HeaderTitle>
       </Header>
 
-
       <Content>
         <AccessTitle>REGISTRO DE INCIDENTE</AccessTitle>
         <Subtitle style={{ marginBottom: 20, maxWidth: "75%" }}>Formulário para notificação de incidentes de segurança do paciente</Subtitle>

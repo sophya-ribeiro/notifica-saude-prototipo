@@ -13,6 +13,7 @@ const DropdownSelect: React.FC<DropdownSelectProps> = ({
   label,
   value,
   minWidth = 100,
+  height = 40,
   options,
   onChange,
 }) => {
@@ -22,12 +23,12 @@ const DropdownSelect: React.FC<DropdownSelectProps> = ({
 
   const muiSelectSx = {
     minWidth: minWidth,
-    height: 43,
+    height: height,
     borderRadius: "10px",
     fontSize: 13,
     fontWeight: 500,
     fontFamily: "Inter, sans-serif",
-    color: "#0E2A47",
+    color: "#222",
     backgroundColor: "#fff",
 
     "& .MuiOutlinedInput-notchedOutline": {
@@ -42,7 +43,7 @@ const DropdownSelect: React.FC<DropdownSelectProps> = ({
     },
     "& .MuiSelect-icon": {
       right: 10,
-      color: "#1e3350",
+      color: "#222",
     },
   };
 
@@ -61,7 +62,7 @@ const DropdownSelect: React.FC<DropdownSelectProps> = ({
               {...props}
               width={14}
               strokeWidth={1.5}
-              color="#1e3350"
+              color="#222"
             />
           )}
           MenuProps={{

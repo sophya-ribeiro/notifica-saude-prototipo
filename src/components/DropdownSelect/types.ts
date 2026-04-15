@@ -8,6 +8,7 @@ export type DropdownOption =
 export interface DropdownSelectProps {
   label: string;
   value: string;
+  height?: number | string;
   minWidth?: number | string;
   options: DropdownOption[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

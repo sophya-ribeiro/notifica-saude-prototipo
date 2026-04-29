@@ -115,6 +115,42 @@ export const Button = styled.button`
   }
 `;
 
+export const EditButton = styled.button`
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #656565;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+
+  background: #fff;
+  color: #2e2e2e;
+
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f3f4fc; /* mesmo tom dos headers */
+    border-color: #2f4fff;
+    color: #2f4fff;
+
+    svg {
+      fill: #2f4fff;
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+`;
+
 export const IncidentId = styled.p`
   font-size: 13.5px;
   font-family: "Inter", sans-serif;
@@ -242,4 +278,55 @@ export const FormQuestion = styled.h3`
   margin-bottom: 12px;
   border-radius: 6px;
   font-weight: 700;
+`;
+
+export const ClassificationContainer = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+`;
+
+export const ClassificationItem = styled.div`
+  border: 1px solid #e9e9e9;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: "Inter", sans-serif !important;
+  display: flex;
+  flex-direction: column;
+`;
+
+export const ClassificationHeader = styled.div`
+  background: #f3f4fc;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: "Inter", sans-serif !important;
+  color: #222;
+`;
+
+export const ClassificationValue = styled.div`
+  padding: 10px;
+  font-size: 13px;
+  font-family: "Inter", sans-serif !important;
+  color: #222;
+`;
+
+export const InfoGrid = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+`;
+
+export const InfoItem = styled.div<{ $full?: boolean }>`
+  border: 1px solid #e9e9e9;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  ${({ $full }) => $full && `
+    grid-column: span 2;
+  `}
 `;

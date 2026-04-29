@@ -77,12 +77,12 @@ const ProfessionalHome = () => {
           </ToggleButton>
 
           <ProfileSection>
-            <Avatar $collapsed={collapsed}>AP</Avatar>
+            <Avatar $collapsed={collapsed}>ER</Avatar>
 
             {!collapsed && (
               <>
-                <UserName>Ana Paula Souza</UserName>
-                <UserEmail>anapaula.souza@email.com</UserEmail>
+                <UserName>Ercilene Ribeiro</UserName>
+                <UserEmail>ercilene@gmail.com</UserEmail>
               </>
             )}
           </ProfileSection>
@@ -125,7 +125,7 @@ const ProfessionalHome = () => {
           </SearchWrapper>
 
           <FilterWrapper>
-            <FilterText>Filtrar por: </FilterText>
+            <FilterText>Ordenar por: </FilterText>
             <DropdownSelect
               label=""
               value={order}
@@ -148,15 +148,15 @@ const ProfessionalHome = () => {
                 <IncidentId>#22030</IncidentId>
                 <IncidentDateContainer>
                   <CalendarIcon src={Calendar} />
-                  <IncidentDate title="Data de recebimento da notificação">20/03/2026</IncidentDate>
+                  <IncidentDate title="Data de recebimento da notificação">20/03/2025</IncidentDate>
                 </IncidentDateContainer>
               </IncidentHeader>
 
               <IncidentInfo>
                 <IncidentLeft>
-                  <p><strong>Status:</strong> Em análise</p>
+                  <p><strong>Status:</strong> Novo</p>
                   <p>
-                    <strong>Descrição:</strong> Atrasos recorrentes na triagem de pacientes durante períodos de alta demanda, gerando filas e insatisfação geral no atendimento.
+                    <strong>Descrição:</strong> Paciente escorregou no corredor durante a limpeza do piso. O aviso de piso molhado estava posicionado, porém o paciente não visualizou a sinalização.
                   </p>
                 </IncidentLeft>
 
@@ -175,32 +175,32 @@ const ProfessionalHome = () => {
               </IncidentInfo>
             </IncidentCard>
 
-            <IncidentCard level="Moderado" onClick={() => navigate("/incidentDetailsClassificado")}>
+            <IncidentCard level="Leve" onClick={() => navigate("/incidentDetailsClassificado")}>
               <IncidentHeader>
                 <IncidentId>#22031</IncidentId>
                 <IncidentDateContainer>
                   <CalendarIcon src={Calendar} />
-                  <IncidentDate title="Data de recebimento da notificação">22/03/2026</IncidentDate>
+                  <IncidentDate title="Data de recebimento da notificação">12/03/2025</IncidentDate>
                 </IncidentDateContainer>
               </IncidentHeader>
 
               <IncidentInfo>
                 <IncidentLeft>
-                  <p><strong>Status:</strong> Novo</p>
+                  <p><strong>Status:</strong> Classificado</p>
                   <p>
-                    <strong>Descrição:</strong> Falhas intermitentes no sistema de registro eletrônico impedindo a atualização correta dos dados dos pacientes em atendimento.
+                    <strong>Descrição:</strong> Paciente admitido com pulseira de identificação gerada incorretamente pelo sistema. A equipe de enfermagem identificou a divergência antes de qualquer procedimento.
                   </p>
                 </IncidentLeft>
 
                 <IncidentRight>
                   <div>
-                    <p><strong>Responsável:</strong> Roberto Alves</p>
+                    <p><strong>Responsável:</strong> Ercilene Ribeiro</p>
                   </div>
 
                   <div>
                     <p>
                       <strong>Grau de dano:</strong>{" "}
-                      <ClassificationTag level="Moderado">Moderado</ClassificationTag>
+                      <ClassificationTag level="Leve">Leve</ClassificationTag>
                     </p>
                   </div>
                 </IncidentRight>
@@ -311,12 +311,12 @@ const ProfessionalHome = () => {
             disabled={page === 1}
             onClick={() => setPage(page - 1)}
           >
-            <span 
-            style={{
-              display: "flex",
-              justifyContent: 'center',
-              alignItems: 'center' 
-            }}
+            <span
+              style={{
+                display: "flex",
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
             >
               <ChevronLeftIcon width={13} strokeWidth={5} />
             </span>
@@ -357,12 +357,12 @@ const ProfessionalHome = () => {
             onClick={() => setPage(page + 1)}
           >
             <span>Próxima</span>
-            <span 
-            style={{
-              display: "flex",
-              justifyContent: 'center',
-              alignItems: 'center' 
-            }}
+            <span
+              style={{
+                display: "flex",
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
             >
               <ChevronRightIcon width={13} strokeWidth={5} />
             </span>

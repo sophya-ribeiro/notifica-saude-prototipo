@@ -4,6 +4,7 @@ import { styled } from "@mui/material/styles";
 type Option = {
   label: string;
   value: string;
+  title?: string;
 };
 
 type Props = {
@@ -74,6 +75,7 @@ export default function SelectCardGroup({
           value={opt.value}
           control={<StyledRadio />}
           label={opt.label}
+          title={opt.title}
         />
       ))}
     </RadioGroup>

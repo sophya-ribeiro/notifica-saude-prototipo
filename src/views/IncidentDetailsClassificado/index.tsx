@@ -24,17 +24,19 @@ import {
   Badge,
   CollapseIcon,
   Button,
-  HistoricoSpan,
   IncidentId,
-  DescriptionText,
-  SectionInfo,
-  Line,
-  TitleLabel,
+  HistoricoSpan,
+  ClassificationItem,
+  ClassificationContainer,
+  ClassificationHeader,
+  ClassificationValue,
+  InfoItem,
+  InfoGrid,
+  EditButton
 } from "./styles";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import CubeIcon from "../../assets/cube.svg?react";
 import FireIcon from "../../assets/fire.svg?react";
 import AirplaneIcon from "../../assets/airplane.svg?react";
@@ -52,12 +54,25 @@ const IncidentDetailsClassificado = () => {
 
   const [collapsed, setCollapsed] = useState(false);
   const [openModal, setOpenModal] = useState(false);
+
   const [openSections, setOpenSections] = useState({
     info: true,
     classification: true,
     analysis: false,
     history: true,
   });
+
+  const classificationData = {
+    classification: "Evento adverso",
+    damage: "Leve",
+    type: "Falha na identificação",
+    involves: "Paciente",
+    observation:
+      "Paciente admitido na ala de clínica médica com pulseira de identificação gerada incorretamente pelo sistema. A equipe de enfermagem identificou a divergência antes de qualquer procedimento, evitando dano direto ao paciente.",
+    date: "13/03/2025 - 13:45:42",
+  };
+
+  const isClassified = true;
 
   const toggleSection = (key: SectionKey) => {
     setOpenSections((prev) => ({
@@ -68,7 +83,6 @@ const IncidentDetailsClassificado = () => {
 
   return (
     <Container>
-      {/* SIDEBAR */}
       <Sidebar $collapsed={collapsed}>
         <div>
           <ToggleButton onClick={() => setCollapsed(!collapsed)} $collapsed={collapsed}>
@@ -76,13 +90,12 @@ const IncidentDetailsClassificado = () => {
           </ToggleButton>
 
           <ProfileSection>
-            <Avatar $collapsed={collapsed}>AP</Avatar>
+            <Avatar $collapsed={collapsed}>ER</Avatar>
 
             {!collapsed && (
               <>
-                <UserName>Ana Paula Souza</UserName>
-                <UserEmail>anapaula.souza@email.com</UserEmail>
-              </>
+                <UserName>Ercilene Ribeiro</UserName>
+                <UserEmail>ercilene@gmail.com</UserEmail></>
             )}
           </ProfileSection>
 
@@ -92,17 +105,17 @@ const IncidentDetailsClassificado = () => {
               {!collapsed && "Todos incidentes"}
             </MenuItem>
 
-            <MenuItem $collapsed={collapsed} onClick={() => navigate("/profissionalHome")}>
+            <MenuItem $collapsed={collapsed}>
               <FireIcon width={18} />
               {!collapsed && "Novos incidentes"}
             </MenuItem>
 
-            <MenuItem $collapsed={collapsed} onClick={() => navigate("/profissionalHome")}>
+            <MenuItem $collapsed={collapsed}>
               <AirplaneIcon width={18} />
               {!collapsed && "Encaminhados"}
             </MenuItem>
 
-            <MenuItem $collapsed={collapsed} onClick={() => navigate("/profissionalHome")}>
+            <MenuItem $collapsed={collapsed}>
               <DoneIcon width={18} />
               {!collapsed && "Resolvidos"}
             </MenuItem>
@@ -115,42 +128,32 @@ const IncidentDetailsClassificado = () => {
         </LogoutButton>
       </Sidebar>
 
-      {/* MAIN */}
       <MainContent>
         <DetailsCard>
-
-          {/* HEADER */}
           <DetailsHeader>
             <IncidentId>#22031</IncidentId>
+
             <Row style={{ gap: 20 }}>
               <Row>
-                <Label style={{ fontWeight: 500, fontSize: 12.5 }}>Grau de dano:</Label>
-                <Badge style={{ color: "#b38f00", background: "#fff8d6", fontWeight: 500, fontSize: 12 }}>Leve</Badge>
-              </Row>
-              <Row>
-                <Label style={{ fontWeight: 500, fontSize: 12.5 }}>Criado em:</Label>
-                <Badge style={{ fontWeight: 500, fontSize: 12.5 }}>12/03/2025</Badge>
+                <Label>Grau de dano:</Label>
+                <Badge style={{ color: "#b38f00", background: "#fff8d6" }}>{isClassified ? classificationData.damage : "Sem"}</Badge>
               </Row>
 
               <Row>
-                <Label style={{ fontWeight: 500, fontSize: 12.5 }}>Data de vencimento:</Label>
-                <Badge>-</Badge>
+                <Label>Criado em:</Label>
+                <Badge>12/03/2025</Badge>
               </Row>
 
               <Row>
-                <Label style={{ fontWeight: 500, fontSize: 12.5 }}>Status:</Label>
+                <Label>Status:</Label>
                 <DropdownSelect
                   label=""
-                  value="novo"
+                  value={isClassified ? "classificacao" : "novo"}
                   height={30}
-                  onChange={() => {}}
+                  onChange={() => { }}
                   options={[
                     { label: "Novo", value: "novo" },
                     { label: "Classificado", value: "classificacao" },
-                    { label: "Encaminhado", value: "encaminhado" },
-                    { label: "Em análise", value: "analise" },
-                    { label: "Executando plano", value: "plano" },
-                    { label: "Arquivado", value: "arquivado" },
                   ]}
                   minWidth={140}
                 />
@@ -158,7 +161,6 @@ const IncidentDetailsClassificado = () => {
             </Row>
           </DetailsHeader>
 
-          {/* INFO */}
           <Section>
             <SectionHeader onClick={() => toggleSection("info")}>
               Informações gerais
@@ -166,110 +168,67 @@ const IncidentDetailsClassificado = () => {
             </SectionHeader>
 
             {openSections.info && (
-              <SectionContent>
-                <SectionInfo>
-                  <TitleLabel>Descrição</TitleLabel>
-                  <DescriptionText>
-                    Uso indevido da sala de exames para atendimento de pacientes que aguardam triagem, sem o devido agendamento ou indicação clínica específica. Foi observado que, em períodos de alta demanda, profissionais têm direcionado pacientes para esse ambiente com o objetivo de agilizar o fluxo de atendimento.
-                  </DescriptionText>
-                </SectionInfo>
+              <SectionContent style={{ gap: 0 }}>
+                <Row style={{ justifyContent: "space-between", marginTop: -10, alignItems: "center" }}>
+                  <Value style={{ color: "#999" }}>
+                    Última modificação registrada em: 13/03/2025 - 13:40:47
+                  </Value>
 
-                <SectionInfo>
-                  <Row style={{ marginTop: 5, gap: 40, justifyContent: "flex-start" }}>
-                    <Row>
-                      <Label>Data do incidente:</Label>
-                      <DropdownSelect
-                        label=""
-                        value="12"
-                        height={30}
-                        onChange={() => { }}
-                        options={[{ label: "12/03/2025", value: "12" }]}
-                        minWidth={100}
-                      />
-                    </Row>
+                  <EditButton>
+                    <EditIcon width={15} stroke="484848" />
+                    Editar
+                  </EditButton>
+                </Row>
 
-                    <Row>
-                      <Label>Turno:</Label>
-                      <DropdownSelect
-                        label=""
-                        value="matutino"
-                        height={30}
-                        onChange={() => { }}
-                        options={[{ label: "Matutino", value: "matutino" }]}
-                        minWidth={100}
-                      />
-                    </Row>
-                  </Row>
+                <InfoGrid>
+                  <InfoItem $full>
+                    <ClassificationHeader>Descrição</ClassificationHeader>
+                    <ClassificationValue>
+                       Paciente admitido com pulseira de identificação gerada incorretamente pelo sistema. A equipe de enfermagem identificou a divergência antes de qualquer procedimento, evitando dano direto ao paciente
+                     </ClassificationValue>
+                  </InfoItem>
+                </InfoGrid>
 
-                </SectionInfo>
+                <InfoGrid>
+                  <InfoItem>
+                    <ClassificationHeader>Data do incidente</ClassificationHeader>
+                    <ClassificationValue>12/03/2025</ClassificationValue>
+                  </InfoItem>
 
-                <Line />
+                  <InfoItem>
+                    <ClassificationHeader>Turno</ClassificationHeader>
+                    <ClassificationValue>Matutino</ClassificationValue>
+                  </InfoItem>
+                </InfoGrid>
 
-                <SectionInfo>
-                  <TitleLabel>Local do incidente</TitleLabel>
-                  <Row style={{ marginTop: 10, gap: 40, justifyContent: "flex-start" }}>
-                    <Row>
-                      <Label>Instituição:</Label>
-                      <DropdownSelect
-                        label=""
-                        value="santa"
-                        height={30}
-                        onChange={() => { }}
-                        options={[{ label: "Santa Casa Campo Grande", value: "santa" }]}
-                        minWidth={100}
-                      />
-                    </Row>
+                <InfoGrid>
+                  <InfoItem>
+                    <ClassificationHeader>Instituição</ClassificationHeader>
+                    <ClassificationValue>Santa Casa Campo Grande</ClassificationValue>
+                  </InfoItem>
 
-                    <Row>
-                      <Label>Setor:</Label>
-                      <DropdownSelect
-                        label=""
-                        value="maternidade"
-                        height={30}
-                        onChange={() => { }}
-                        options={[{ label: "Maternidade II", value: "maternidade" }]}
-                        minWidth={100}
-                      />
-                    </Row>
-                  </Row>
-                </SectionInfo>
+                  <InfoItem>
+                    <ClassificationHeader>Setor</ClassificationHeader>
+                    <ClassificationValue>Maternidade II</ClassificationValue>
+                  </InfoItem>
+                </InfoGrid>
 
-                <Line style={{ marginTop: 10 }} />
+                <InfoGrid>
+                  <InfoItem>
+                    <ClassificationHeader>Faixa etária</ClassificationHeader>
+                    <ClassificationValue>2 a 12 anos</ClassificationValue>
+                  </InfoItem>
 
-                <SectionInfo>
-                  <TitleLabel>Identificação do paciente</TitleLabel>
-                  <Row style={{ marginTop: 10, gap: 40, justifyContent: "flex-start" }}>
-                    <Row>
-                      <Label>Faixa etária:</Label>
-                      <DropdownSelect
-                        label=""
-                        value="recem"
-                        height={30}
-                        onChange={() => { }}
-                        options={[{ label: "Recém-nascido", value: "recem" }]}
-                        minWidth={100}
-                      />
-                    </Row>
-
-                    <Row>
-                      <Label>Sexo:</Label>
-                      <DropdownSelect
-                        label=""
-                        value="feminino"
-                        height={30}
-                        onChange={() => { }}
-                        options={[{ label: "Feminino", value: "feminino" }]}
-                        minWidth={100}
-                      />
-                    </Row>
-                  </Row>
-                </SectionInfo>
+                  <InfoItem>
+                    <ClassificationHeader>Sexo</ClassificationHeader>
+                    <ClassificationValue>Feminino</ClassificationValue>
+                  </InfoItem>
+                </InfoGrid>
 
               </SectionContent>
             )}
           </Section>
 
-          {/* CLASSIFICAÇÃO */}
           <Section>
             <SectionHeader onClick={() => toggleSection("classification")}>
               Classificação
@@ -278,17 +237,61 @@ const IncidentDetailsClassificado = () => {
 
             {openSections.classification && (
               <SectionContent>
-                <Value>Esse incidente ainda está pendente de classificação.</Value>
 
-                <Button onClick={() => setOpenModal(true)}>
-                  <EditIcon width={15} />
-                  Classificar incidente
-                </Button>
+                {!isClassified ? (
+                  <>
+                    <Value>Esse incidente ainda está pendente de classificação.</Value>
+
+                    <Button onClick={() => setOpenModal(true)}>
+                      <EditIcon width={15} />
+                      Classificar incidente
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Row style={{ justifyContent: "space-between", marginTop: -10, alignItems: "center" }}>
+                      <Value style={{ color: "#999" }}>
+                        Última classificação registrada em: {classificationData.date}
+                      </Value>
+
+                      <EditButton onClick={() => setOpenModal(true)}>
+                        <EditIcon width={15} />
+                        Editar
+                      </EditButton>
+                    </Row>
+
+                    <ClassificationContainer>
+                      <ClassificationItem>
+                        <ClassificationHeader>Classificação</ClassificationHeader>
+                        <ClassificationValue>{classificationData.classification}</ClassificationValue>
+                      </ClassificationItem>
+
+                      <ClassificationItem>
+                        <ClassificationHeader>Grau do dano</ClassificationHeader>
+                        <ClassificationValue>{classificationData.damage}</ClassificationValue>
+                      </ClassificationItem>
+
+                      <ClassificationItem>
+                        <ClassificationHeader>Tipo de incidente</ClassificationHeader>
+                        <ClassificationValue>{classificationData.type}</ClassificationValue>
+                      </ClassificationItem>
+
+                      <ClassificationItem>
+                        <ClassificationHeader>Envolve</ClassificationHeader>
+                        <ClassificationValue>{classificationData.involves}</ClassificationValue>
+                      </ClassificationItem>
+
+                      <ClassificationItem style={{ gridColumn: "span 2" }}>
+                        <ClassificationHeader>Observações do NSP</ClassificationHeader>
+                        <ClassificationValue>{classificationData.observation}</ClassificationValue>
+                      </ClassificationItem>
+                    </ClassificationContainer>
+                  </>
+                )}
               </SectionContent>
             )}
           </Section>
 
-          {/* ANÁLISE */}
           <Section>
             <SectionHeader onClick={() => toggleSection("analysis")}>
               Análise
@@ -297,12 +300,16 @@ const IncidentDetailsClassificado = () => {
 
             {openSections.analysis && (
               <SectionContent>
-                <Value>Não é possível registrar análises em um incidente sem classificação.</Value>
+                <Value>Esse incidente ainda está pendente de análise.</Value>
+
+                <Button onClick={() => setOpenModal(true)}>
+                  <EditIcon width={15} />
+                  Registrar análise
+                </Button>
               </SectionContent>
             )}
           </Section>
 
-          {/* HISTÓRICO */}
           <Section>
             <SectionHeader onClick={() => toggleSection("history")}>
               Histórico de modificações
@@ -312,10 +319,15 @@ const IncidentDetailsClassificado = () => {
             {openSections.history && (
               <SectionContent>
                 <Value>
-                  12/03/2025 - 13:45:08 <HistoricoSpan>Notificante</HistoricoSpan> criou a notificação
+                  12/03/2025 - 13:45:08 <HistoricoSpan>Notificante</HistoricoSpan> criou a notificação.
                 </Value>
+
                 <Value>
-                  12/03/2025 - 13:58:23 <HistoricoSpan>Glória Pires</HistoricoSpan> alterou o status
+                  12/03/2025 - 14:02:14 <HistoricoSpan>Glória Pires</HistoricoSpan> alterou o status da notificação.
+                </Value>
+
+                <Value>
+                  13/03/2025 - 13:45:42 <HistoricoSpan>Glória Pires</HistoricoSpan> registrou classificação na notificação.
                 </Value>
               </SectionContent>
             )}
